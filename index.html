@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to Nellai Lala Sweets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background-color: white;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .header {
+      background: linear-gradient(to right, #fff7e6, #fff3cc);
+      text-align: center;
+      padding: 40px 20px 80px;
+      position: relative;
+    }
+
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .title-text {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 165, 0, 0.5);
+    }
+
+    .slogan {
+      font-size: 24px;
+      color: #555;
+      font-style: italic;
+      margin-top: 10px;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 16px;
+      animation: float 3s ease-in forwards;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5);
+      }
+    }
+
+    .wave {
+      position: relative;
+      width: 100%;
+      height: 80px;
+      overflow: hidden;
+      margin-top: -30px;
+    }
+
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    h3 {
+      font-weight: 700;
+      color: #c66c00;
+    }
+
+    .img-fluid {
+      max-height: 300px;
+      object-fit: cover;
+    }
+
+    .btn-warning {
+      font-weight: 600;
+      padding: 10px 30px;
+    }
+
+    .story-section {
+      background: linear-gradient(to bottom, #fffbe6, #fff4cc);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .story-box {
+      background: linear-gradient(to bottom right, #fff9e5, #fff0cc);
+      border-radius: 15px;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 0 15px 4px rgba(255, 215, 0, 0.6), 0 0 30px 10px rgba(255, 215, 0, 0.3);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .story-box h2 {
+      color: #cc7a00;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+    }
+
+    .story-box p {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .carousel-inner img,
+    .carousel-inner video {
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .feature-card {
+      border-radius: 15px;
+      background: #fff9e5;
+      padding: 25px 15px;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .feature-card h5 {
+      color: #ffae00;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .taste-heading {
+      font-weight: 700;
+      font-size: 32px;
+      background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      text-align: center;
+      margin: 60px 20px 40px;
+    }
+
+    .certificate-card {
+      background: #fff9e5;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .typing-text {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 4px solid rgba(255, 165, 0, 0.8);
+      padding-right: 5px;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { border-right-color: rgba(255, 165, 0, 0.8); }
+      50% { border-right-color: transparent; }
+    }
+
+    .typing-text {
+      animation: blinkCursor 0.8s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="images/WhatsApp Image 2025-07-31 at 6.54.23 PM (1).jpeg" alt="Logo" class="logo-img" />
+    <div class="title-text">Welcome to Nellai Lala Sweets and Restaurant</div>
+    <div class="slogan">
+      <span class="typing-text"></span>
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="wave">
+    <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+      <path d="M-0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,150.00 L-0.00,150.00 Z"
+            style="stroke: none; fill: #ffd700;"></path>
+    </svg>
+  </div>
+
+  <!-- Two Columns -->
+  <div class="container my-5">
+    <div class="row g-4">
+      <div class="col-md-6 text-center">
+        <h3 class="mb-3">Our Sweets</h3>
+        <img src="images/Screenshot 2025-08-04 112143.png" alt="Sweets" class="img-fluid rounded shadow" />
+        <br />
+        <a href="sweets.html" class="btn btn-warning mt-3">Explore Sweets</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <h3 class="mb-3">Our Restaurant</h3>
+        <img src="images/Screenshot 2025-08-04 112333.png" alt="Restaurant" class="img-fluid rounded shadow" />
+        <br />
+        <a href="restaurant.html" class="btn btn-warning mt-3">Explore Restaurant</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Story -->
+  <div class="story-section">
+    <div class="story-box">
+      <h2>Our Story</h2>
+      <p>
+        Nellai Lala Sweets and Restaurant began with a simple mission – to serve traditional flavors with a touch of love.
+        From humble beginnings in Tirunelveli, our passion for authentic taste and pure ingredients helped us grow into a beloved name.
+        Whether it’s the richness of our sweets or the warmth of our meals, every dish is prepared with care, quality, and tradition in mind.
+        Join us in celebrating the journey of taste, culture, and family!
+      </p>
+    </div>
+  </div>
+
+  <!-- Secret Section -->
+  <div class="text-center py-5" style="background-color: white;">
+    <h2 style="
+      font-weight: 700;
+      font-size: 32px;
+      background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    ">
+      Our Secret is No Secret – Kitchen Peek
+    </h2>
+  </div>
+
+  <!-- Slideshow Section -->
+  <div class="container pb-5">
+    <div class="row g-4">
+      <!-- Sweets Slideshow -->
+      <div class="col-md-6">
+        <div id="sweetsCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/joceline-painho-feQ0CAn9DQg-unsplash.jpg" class="d-block w-100" alt="Sweet 1">
+            </div>
+            <div class="carousel-item">
+              <img src="images/Screenshot 2025-08-11 223453.png" class="d-block w-100" alt="Sweet 2">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#sweetsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#sweetsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Restaurant Slideshow -->
+      <div class="col-md-6">
+        <div id="restaurantCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <video class="d-block w-100" autoplay muted loop>
+                <source src="videos/laddu.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="carousel-item">
+              <video class="d-block w-100" autoplay muted loop>
+                <source src="videos/veg rice.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sweet Features -->
+  <div class="container py-5">
+    <div class="row g-4 justify-content-center text-center">
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>🍭 Freshly Made Every Day</h5>
+          <p>Sweets prepared daily for maximum freshness.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>🥛 Pure Ingredients</h5>
+          <p>We use only fresh milk, pure ghee, and natural flavors.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>✅ Quality Checked</h5>
+          <p>Every batch tested for taste and hygiene.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>📜 Traditional Recipes</h5>
+          <p>Authentic taste passed down through generations.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>🌿 No Artificial Colors</h5>
+          <p>Natural ingredients only for healthy indulgence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="taste-heading">
+    Taste That Brings You Back – Fresh, Flavorful, Fantastic
+  </div>
+
+  <div class="container py-5">
+    <div class="row g-4 justify-content-center text-center">
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>🥬 Fresh Ingredients</h5>
+          <p>All ingredients sourced fresh daily to ensure quality.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>📜 Authentic Recipes</h5>
+          <p>Traditional recipes passed down through generations.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>✅ Hygiene Guaranteed</h5>
+          <p>Strict hygiene standards maintained in every preparation.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>🍽️ Wide Menu Variety</h5>
+          <p>Multiple options for sweets, snacks, and meals to delight everyone.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <div class="feature-card h-100">
+          <h5>🌿 Fresh & Healthy</h5>
+          <p>Healthy choices without compromising on taste or freshness.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificates -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card certificate-card shadow p-4 position-relative" style="border-radius: 15px; border: 2px solid #FFD700;">
+          <h3 class="text-center mb-4" style="
+            font-weight: 700;
+            background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+          ">Our Certificates</h3>
+          <h4 class="text-center mb-3">We like to show our certificates</h4>
+          <div class="text-center mb-3">
+            <a href="certificate.pdf" target="_blank" class="btn btn-warning px-4 py-2" style="font-weight: 600;">Click Here</a>
+          </div>
+          <img src="images/WhatsApp Image 2025-07-31 at 6.54.23 PM (1).jpeg" 
+               alt="Logo" 
+               style="
+                 width: 80px;
+                 height: 80px;
+                 position: absolute;
+                 top: 20px;
+                 right: 20px;
+                 object-fit: contain;
+               ">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typing + Floating Hearts -->
+  <div class="typing-section text-center py-5">
+    <h2 class="typing-text"></h2>
+  </div>
+
+  <div style="background-color: white; height: 100px;"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Typing Effect + Floating Hearts -->
+  <script>
+    const text = "In every sweet a story and in every dish a memory";
+    const typingTextElement = document.querySelector('.typing-text');
+    const sloganElement = document.querySelector('.slogan');
+    let index = 0;
+
+    function type() {
+      if (index < text.length) {
+        const char = text.charAt(index);
+        typingTextElement.innerHTML += char;
+        createHeart(char);
+        index++;
+        setTimeout(type, 100);
+      }
+    }
+
+    function createHeart(char) {
+      if (char === " ") return;
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      const left = Math.random() * (window.innerWidth - 20);
+      heart.style.left = left + 'px';
+      heart.style.top = (window.innerHeight / 2) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    window.addEventListener('load', type);
+  </script>
+</body>
+</html>
